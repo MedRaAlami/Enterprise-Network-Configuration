@@ -23,6 +23,37 @@ Inter-VLAN communication is implemented using Router-on-a-Stick, with IEEE 802.1
 
 The two site routers communicate over a point-to-point network using RIPv2 for dynamic route exchange.
 
+### Network Topology
+
+The following diagram illustrates the two-site enterprise network architecture, including VLAN segmentation, 802.1Q trunking, and inter-site routing using RIPv2.
+
+```mermaid
+flowchart TB
+    subgraph SITE1["SITE 1"]
+        R0["R0 - Cisco 2911"]
+        S0["S0 - Cisco 2960"]
+        V10A["VLAN 10 - USERS"]
+        V20A["VLAN 20 - IT"]
+
+        R0 ---|"802.1Q trunk"| S0
+        S0 --- V10A
+        S0 --- V20A
+    end
+
+    subgraph SITE2["SITE 2"]
+        R1["R1 - Cisco 2911"]
+        S1["S1 - Cisco 2960"]
+        V10B["VLAN 10 - USERS"]
+        V20B["VLAN 20 - IT"]
+
+        R1 ---|"802.1Q trunk"| S1
+        S1 --- V10B
+        S1 --- V20B
+    end
+
+    R0 ---|"G0/1 - 10.0.0.0/30 - RIPv2"| R1
+```
+
 ## Technologies & Protocols
 
 - **Cisco Packet Tracer** — Network simulation
@@ -50,13 +81,18 @@ The two site routers communicate over a point-to-point network using RIPv2 for d
 Enterprise-Network-Configuration/
 ├── configurations/
 │   ├── routers/
+│   │   ├── R0.txt
+│   │   └── R1.txt
 │   └── switches/
+│       ├── S0.txt
+│       └── S1.txt
 ├── docs/
 │   └── Network-Simulation.pdf
 ├── screenshots/
 ├── simulation/
 │   └── Network-Simulation.pkt
 └── topology/
+    └── Network-Topology.mmd
 ```
 
 ## Project Files
@@ -65,6 +101,9 @@ Enterprise-Network-Configuration/
 |---|---|
 | [Network Simulation](simulation/Network-Simulation.pkt) | Cisco Packet Tracer simulation |
 | [Project Documentation](docs/Network-Simulation.pdf) | Technical project report |
+| [Router Configurations](configurations/routers/) | R0 and R1 configurations |
+| [Switch Configurations](configurations/switches/) | S0 and S1 configurations |
+| [Network Topology](topology/Network-Topology.mmd) | Mermaid topology source |
 
 ## Testing & Validation
 
