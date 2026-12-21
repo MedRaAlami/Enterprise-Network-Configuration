@@ -23,6 +23,26 @@ Inter-VLAN communication is implemented using Router-on-a-Stick, with IEEE 802.1
 
 The two site routers communicate over a point-to-point network using RIPv2 for dynamic route exchange.
 
+### IP Addressing Plan
+
+The network uses separate IPv4 subnets for each department at both sites, with a dedicated point-to-point subnet connecting the two routers.
+
+| Site | Network | VLAN | Subnet | Default Gateway |
+|---|---|---|---|---|
+| Site 1 | Users | VLAN 10 | `172.16.1.0/24` | `172.16.1.1` |
+| Site 1 | IT | VLAN 20 | `172.16.20.0/24` | `172.16.20.1` |
+| Site 2 | Users | VLAN 10 | `172.16.2.0/24` | `172.16.2.1` |
+| Site 2 | IT | VLAN 20 | `172.16.30.0/24` | `172.16.30.1` |
+
+**Inter-Router Link**
+
+| Device | Interface | IP Address | Subnet |
+|---|---|---|---|
+| R0 | GigabitEthernet0/1 | `10.0.0.1` | `10.0.0.0/30` |
+| R1 | GigabitEthernet0/1 | `10.0.0.2` | `10.0.0.0/30` |
+
+Each site's router acts as the default gateway for its local VLANs. The inter-router link provides point-to-point connectivity between the two sites.
+
 ### Network Topology
 
 The following diagram illustrates the two-site enterprise network architecture, including VLAN segmentation, 802.1Q trunking, and inter-site routing using RIPv2.
