@@ -101,7 +101,15 @@ Enterprise-Network-Configuration/
 │   ├── 10-switch-S1-1.png
 │   ├── 11-switch-S1-2.png
 │   ├── 12-dhcp-assignments.png
-│   └── 13-connectivity-tests.png
+│   ├── 13-connectivity-tests.png
+│   ├── 14-R0-routing-table.png
+│   ├── 15-R0-rip-protocols.png
+│   ├── 16-R1-routing-table.png
+│   ├── 17-R1-rip-protocols.png
+│   ├── 18-S0-vlan-brief.png
+│   ├── 19-S0-trunk-status.png
+│   ├── 20-S1-vlan-brief.png
+│   └── 21-S1-trunk-status.png
 ├── simulation/
 │   └── Network-Simulation.pkt
 └── topology/
