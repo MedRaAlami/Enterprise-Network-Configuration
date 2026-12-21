@@ -146,6 +146,45 @@ Enterprise-Network-Configuration/
 | [Switch Configurations](configurations/switches/) | S0 and S1 configurations |
 | [Network Topology](topology/Network-Topology.mmd) | Mermaid topology source |
 
+## Getting Started
+
+### Prerequisites
+
+- Cisco Packet Tracer installed on your computer.
+- Git installed on your computer (if cloning the repository).
+
+### Clone the Repository
+
+Open a terminal and run:
+
+    git clone https://github.com/MedRaAlami/Enterprise-Network-Configuration.git
+    cd Enterprise-Network-Configuration
+
+### Run the Simulation
+
+1. Open Cisco Packet Tracer.
+2. Navigate to the cloned project directory.
+3. Open `simulation/Network-Simulation.pkt`.
+4. Explore the network topology and inspect the connected devices.
+5. Test network connectivity between devices using ICMP ping.
+
+### Explore Device Configurations
+
+The project includes separate configuration files for each network device:
+
+- **Routers:** `configurations/routers/`
+  - `R0.txt` — Site 1 router configuration.
+  - `R1.txt` — Site 2 router configuration.
+- **Switches:** `configurations/switches/`
+  - `S0.txt` — Site 1 switch configuration.
+  - `S1.txt` — Site 2 switch configuration.
+
+### Additional Resources
+
+- **Project Documentation:** `docs/Network-Simulation.pdf`
+- **Network Topology:** `topology/Network-Topology.mmd`
+- **Screenshots & Verification Evidence:** `screenshots/`
+
 ## Testing & Validation
 
 The network simulation was validated through the following tests and verification commands.
