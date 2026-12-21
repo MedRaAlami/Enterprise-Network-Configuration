@@ -1,0 +1,42 @@
+hostname R0
+
+interface GigabitEthernet0/0
+ no ip address
+ no shutdown
+exit
+
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 172.16.1.1 255.255.255.0
+exit
+
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 172.16.20.1 255.255.255.0
+exit
+
+interface GigabitEthernet0/1
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+exit
+
+ip dhcp excluded-address 172.16.1.1 172.16.1.10
+ip dhcp pool VLAN10
+ network 172.16.1.0 255.255.255.0
+ default-router 172.16.1.1
+ dns-server 8.8.8.8
+exit
+
+ip dhcp excluded-address 172.16.20.1 172.16.20.10
+ip dhcp pool VLAN20
+ network 172.16.20.0 255.255.255.0
+ default-router 172.16.20.1
+ dns-server 8.8.8.8
+exit
+
+router rip
+ version 2
+ no auto-summary
+ network 172.16.0.0
+ network 10.0.0.0
+exit
