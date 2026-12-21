@@ -54,6 +54,48 @@ flowchart TB
     R0 ---|"G0/1 - 10.0.0.0/30 - RIPv2"| R1
 ```
 
+## Screenshots & Evidence
+
+The following screenshots document the network implementation and validation in Cisco Packet Tracer.
+
+### 1. Network Topology
+
+![Complete Enterprise Network Topology](screenshots/01-network-topology.png)
+
+### 2. Router Configurations
+
+**R0 — Site 1**
+
+![R0 Interface Configuration](screenshots/02-router-R0.png)
+![R0 DHCP Configuration](screenshots/03-router-R0-dhcp.png)
+![R0 RIPv2 Configuration](screenshots/04-router-R0-rip.png)
+
+**R1 — Site 2**
+
+![R1 Interface Configuration](screenshots/05-router-R1.png)
+![R1 DHCP Configuration](screenshots/06-router-R1-dhcp.png)
+![R1 RIPv2 Configuration](screenshots/07-router-R1-rip.png)
+
+### 3. Switch Configurations
+
+**S0 — Site 1**
+
+![S0 VLAN and Access Port Configuration](screenshots/08-switch-S0-1.png)
+![S0 Trunk Configuration](screenshots/09-switch-S0-2.png)
+
+**S1 — Site 2**
+
+![S1 VLAN and Access Port Configuration](screenshots/10-switch-S1-1.png)
+![S1 Trunk Configuration](screenshots/11-switch-S1-2.png)
+
+### 4. DHCP Validation
+
+![DHCP Client Address Assignment](screenshots/12-dhcp-assignments.png)
+
+### 5. Connectivity Validation
+
+![ICMP Connectivity Tests](screenshots/13-connectivity-tests.png)
+
 ## Technologies & Protocols
 
 - **Cisco Packet Tracer** — Network simulation
@@ -89,6 +131,19 @@ Enterprise-Network-Configuration/
 ├── docs/
 │   └── Network-Simulation.pdf
 ├── screenshots/
+│   ├── 01-network-topology.png
+│   ├── 02-router-R0.png
+│   ├── 03-router-R0-dhcp.png
+│   ├── 04-router-R0-rip.png
+│   ├── 05-router-R1.png
+│   ├── 06-router-R1-dhcp.png
+│   ├── 07-router-R1-rip.png
+│   ├── 08-switch-S0-1.png
+│   ├── 09-switch-S0-2.png
+│   ├── 10-switch-S1-1.png
+│   ├── 11-switch-S1-2.png
+│   ├── 12-dhcp-assignments.png
+│   └── 13-connectivity-tests.png
 ├── simulation/
 │   └── Network-Simulation.pkt
 └── topology/
