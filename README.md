@@ -148,12 +148,24 @@ Enterprise-Network-Configuration/
 
 ## Testing & Validation
 
-The simulation was validated through:
+The network simulation was validated through the following tests and verification commands.
 
-- DHCP address assignment.
-- Intra-VLAN connectivity.
-- Inter-VLAN connectivity.
-- Inter-site connectivity using ICMP ping tests.
+### Routing Verification
+
+- `show ip route` — verifies the routing table, including connected and dynamically learned routes.
+- `show ip protocols` — verifies the RIPv2 routing process and its configured networks.
+
+### Switching Verification
+
+- `show vlan brief` — verifies VLAN creation and access-port assignments.
+- `show interfaces trunk` — verifies trunk status and allowed VLANs.
+
+### Connectivity Verification
+
+- DHCP address assignment — confirms that client devices receive IP configuration automatically.
+- Intra-VLAN connectivity — verifies communication between devices within the same VLAN.
+- Inter-VLAN connectivity — verifies routing between different VLANs.
+- Inter-site connectivity — verifies communication between devices across the two sites using ICMP ping tests.
 
 ## Author
 
